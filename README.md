@@ -5,8 +5,8 @@
 **Automação de processos com RPA e agentes de IA · Python · n8n · SQL · Engenharia de Produção (Poli-USP)**
 
 Construo robôs que tiram trabalho repetitivo de operações com consequência financeira, e meço o
-resultado. Hoje automatizo o back-office de uma transportadora digital: validação de comprovantes de
-entrega, pagamento de frete, auditoria de gerenciamento de risco e criação de pedidos a partir de notas
+resultado. Hoje automatizo o back-office de uma transportadora digital: pagamento de adiantamento,
+validação de comprovantes de entrega, pagamento de saldo, auditoria de gerenciamento de risco e criação de pedidos a partir de notas
 fiscais.
 
 Meu princípio de projeto: **a IA lê, a regra decide.** O modelo de linguagem só transcreve documentos;
@@ -19,6 +19,7 @@ quem aprova é código determinístico, testado com casos reais e auditável lin
 | Projeto | O que faz | Resultado em produção |
 |---|---|---|
 | [**Pipeline de Canhotos**](https://github.com/leonardomloureiro/validador-canhotos-ia) · Python, Selenium, n8n, Gemini | Valida comprovantes de entrega com IA e paga o saldo do frete no TMS, com travas contra pagamento errado ou em dobro | **74%** dos comprovantes aprovados sem pessoa · **96%** das viagens resolvidas sem intervenção · **~170 h/mês** poupadas · aprovação **65% mais rápida** |
+| [**Pagamento de Adiantamento**](https://github.com/leonardomloureiro/pagamento-adiantamento-rpa) · Python, Selenium, Apps Script, Slack | Audita CT-e × nota fiscal, confere o risco do motorista, trava duplicidades e paga o adiantamento do frete no TMS, conferindo o recibo | **~24 mil viagens** e **~1.580 h poupadas** em 8 meses (~1,3 pessoa/mês) · **86–96%** das viagens decididas pelo robô |
 | [**Auditoria de GR**](https://github.com/leonardomloureiro/auditoria-gr-rpa) · Python, Selenium, Apps Script | Audita o gerenciamento de risco de ~5,6 mil viagens por mês cruzando planilha, TMS e plataforma de GR | **85%** decididas sem consulta manual · **96%** de concordância com as analistas |
 | [**Esteira de Pedidos com IA**](https://github.com/leonardomloureiro/esteira-pedidos-ia-n8n) · n8n, Gemini, Flask | Três agentes de IA leem notas fiscais e tarifas, cruzam com as bases, calculam o pedágio e criam o pedido no TMS | Em produção assistida · 64 nós · 94 testes |
 
